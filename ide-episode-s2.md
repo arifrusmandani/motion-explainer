@@ -5,6 +5,11 @@ Season 1 (`ep001`–`ep012`, gaya Diorama 3D Cel-Shaded) **tidak diubah** dan te
 
 Aturan visual lengkap: [`DESAIN-S2.md`](./DESAIN-S2.md).
 
+> **📌 Catatan Progres Terakhir (Update 19 Des 2026):**
+> - **Terakhir selesai di-generate:** **`ep020`** (*Cara Mencairkan Daging Beku yang Lebih Aman: Direndam di Wastafel atau Ditaruh di Kulkas Semalam?*).
+> - **Progres total:** **20 / 24 episode selesai** (`ep001`–`ep012` Season 1 + `ep013`–`ep020` Season 2).
+> - **Episode berikutnya:** **`ep021`** (Gaya C "Acara Minggu Pagi" • VO Charlie — *Baterai HP Lebih Awet: Dicas 100% Semalaman vs Dijaga 20–80%*).
+
 ---
 
 ## Apa yang Berbeda dari Season 1
@@ -47,22 +52,22 @@ Tidak ada suara yang bentrok dengan Season 1 (Liam/Jessica) maupun `remotion-ren
 ## Daftar Episode Season 2
 
 ### Gaya B — Rumah Sim (Tagihan & Hemat)
-13. **`ep013` — [PILOT]** *Mana lebih boros listrik: magic com mode hangat seharian, atau setrika 1 jam?*
+13. ✅ **`[DONE]` `ep013` — [PILOT]** *Mana lebih boros listrik: magic com mode hangat seharian, atau setrika 1 jam?*
     - **Jawaban:** Magic com. Mode hangat ±40–50 W × 20 jam ≈ 0,8–1 kWh/hari vs setrika ±300 W × 1 jam ≈ 0,3 kWh. Sebulan ≈ +Rp 40 ribu (tarif R1 Rp 1.444,70/kWh).
     - **Solusi:** masak secukupnya · matikan mode hangat setelah 2–3 jam & cabut colokan · simpan nasi sisa di kulkas, panaskan saat makan.
     - **Twist:** Bapak diam-diam menyalakan mode hangat tengah malam demi nasi hangat untuk mie instan.
-16. **`ep016`** — *Mana lebih boros air: mandi shower 5 menit, atau mandi gayung 1 bak?* (Jawaban: gayung — bisa 60–100 liter vs shower ±40 liter.)
-19. **`ep019`** — *Mana lebih boros: AC dinyalakan-dimatikan tiap jam, atau nyala terus 8 jam di 25°C?* (Jawaban: nyala-mati — lonjakan kompresor, terutama AC inverter.)
-22. **`ep022`** — *Mana lebih bikin tekor: 5 langganan aplikasi Rp 30 ribuan, atau sekali makan di restoran Rp 150 ribu?* (Jawaban: langganan — tagihan otomatis tiap bulan tanpa terasa.)
+16. ✅ **`[DONE]` `ep016`** — *Mana lebih boros air: mandi shower 5 menit, atau mandi gayung 1 bak?* (Jawaban: gayung — bisa 60–100 liter vs shower ±40 liter.)
+19. ✅ **`[DONE]` `ep019`** — *Mana lebih boros: AC dinyalakan-dimatikan tiap jam, atau nyala terus 8 jam di 25°C?* (Jawaban: nyala-mati — lonjakan kompresor, terutama AC inverter.)
+22. ⏳ **`[BELUM]` `ep022`** — *Mana lebih bikin tekor: 5 langganan aplikasi Rp 30 ribuan, atau sekali makan di restoran Rp 150 ribu?* (Jawaban: langganan — tagihan otomatis tiap bulan tanpa terasa.)
 
 ### Gaya A — Buku Pop-Up Kertas (Dapur, Makanan & Kesehatan)
-14. **`ep014`** — *Mana lebih cepat basi: sayur santan dimasukkan kulkas masih hangat, atau didiamkan semalaman di meja?* (Jawaban: di meja — zona bahaya 5–60°C.)
-17. **`ep017`** — *Talenan mana lebih banyak kuman: kayu, atau plastik penuh goresan?* (Jawaban: plastik bergores.)
-20. **`ep020`** — *Cara mencairkan daging beku yang lebih aman: direndam di wastafel, atau ditaruh di kulkas semalam?* (Jawaban: kulkas.)
-23. **`ep023`** — *Sarapan mana yang bikin ngantuk jam 10 pagi: roti manis + teh manis, atau telur + nasi sedikit?* (Jawaban: roti manis — gula darah naik lalu anjlok.)
+14. ✅ **`[DONE]` `ep014`** — *Mana lebih cepat basi: sayur santan dimasukkan kulkas masih hangat, atau didiamkan semalaman di meja?* (Jawaban: di meja — zona bahaya 5–60°C.)
+17. ✅ **`[DONE]` `ep017`** — *Talenan mana lebih banyak kuman: kayu, atau plastik penuh goresan?* (Jawaban: plastik bergores.)
+20. ✅ **`[DONE]` `ep020`** — *Cara mencairkan daging beku yang lebih aman: direndam di wastafel, atau ditaruh di kulkas semalam?* (Jawaban: kulkas.)
+23. ⏳ **`[BELUM]` `ep023`** — *Sarapan mana yang bikin ngantuk jam 10 pagi: roti manis + teh manis, atau telur + nasi sedikit?* (Jawaban: roti manis — gula darah naik lalu anjlok.)
 
 ### Gaya C — Acara Minggu Pagi (Rumah, Motor & Mitos)
-15. **`ep015`** — *Panasin motor injeksi tiap pagi: 10 menit, atau 1–2 menit?* (Jawaban: 1–2 menit cukup; 10 menit buang bensin.)
-18. **`ep018`** — *Jemuran musim hujan bau apek: dijemur di kamar tertutup, atau diangin-anginkan dekat kipas?* (Jawaban: dekat kipas.)
-21. **`ep021`** — *Baterai HP lebih awet: dicas sampai 100% semalaman, atau dijaga 20–80%?* (Jawaban: 20–80%.)
-24. **`ep024`** — *[FINALE] Kamar mandi lebih cepat berjamur: pintu ditutup rapat habis mandi, atau dibuka + ventilasi?* (Jawaban: ditutup rapat.)
+15. ✅ **`[DONE]` `ep015`** — *Panasin motor injeksi tiap pagi: 10 menit, atau 1–2 menit?* (Jawaban: 1–2 menit cukup; 10 menit buang bensin.)
+18. ✅ **`[DONE]` `ep018`** — *Jemuran musim hujan bau apek: dijemur di kamar tertutup, atau diangin-anginkan dekat kipas?* (Jawaban: dekat kipas.)
+21. ⏳ **`[BELUM]` `ep021`** — *Baterai HP lebih awet: dicas sampai 100% semalaman, atau dijaga 20–80%?* (Jawaban: 20–80%.)
+24. ⏳ **`[BELUM]` `ep024`** — *[FINALE] Kamar mandi lebih cepat berjamur: pintu ditutup rapat habis mandi, atau dibuka + ventilasi?* (Jawaban: ditutup rapat.)

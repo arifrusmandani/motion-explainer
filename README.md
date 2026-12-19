@@ -2,6 +2,12 @@
 
 Template produksi video vertikal (`1080×1920 @ 30fps`) reusable berbasis **Remotion 4.x + Three.js (`@remotion/three`)**, dibangun langsung dari style bible [`../brief-stickman-explainer/DESAIN.md`](../brief-stickman-explainer/DESAIN.md).
 
+## 📌 Status Produksi Terakhir
+- **Terakhir selesai di-generate:** **`ep020`** (*Cara Mencairkan Daging Beku yang Lebih Aman*)
+- **Season 1 (`ep001`–`ep012`):** ✅ **12 / 12 selesai** (lihat daftar di [`ide-episode.md`](./ide-episode.md))
+- **Season 2 (`ep013`–`ep024`):** ✅ **8 / 12 selesai** (`ep013`–`ep020`), tersisa **`ep021`–`ep024`** (lihat checklist di [`ide-episode-s2.md`](./ide-episode-s2.md))
+- **Sample Video di Repo:** `out/ep013 - Mana Lebih Boros Listrik Magic Com Mode Hangat Seharian atau Setrika 1 Jam #shorts #hematlistrik #tipsrumah.mp4`
+
 ## Fitur Gaya Utama
 - **3D Cel-Shaded Diorama Cerah** + garis tepi *inverted-hull* plum-espresso `#160813` + tekstur prosedural plester semen, papan kayu, batik emas, beton luar, dan grid *Blueprint X-Ray*.
 - **100% Teks Diegetik (*In-World Typography*)**: LED Unit AC (`16°C` / `25°C`), layar LCD remote, Meteran Token PLN, kertas tagihan listrik, diagram *Blueprint X-Ray*, hingga Papan Tulis Tips dengan 10 balon pastel beruntun.
