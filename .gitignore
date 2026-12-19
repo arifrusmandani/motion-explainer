@@ -1,0 +1,13 @@
+node_modules/
+.remotion/
+*.log
+
+# Local secrets written by `elevenlabs onboard`
+.env
+.env.local
+.env.*.local
+
+# Exported outputs (ignore all videos & generated covers, keep 1 sample video)
+out/*
+!out/captions-ig-reels-all-episodes.txt
+!out/ep013 - Mana Lebih Boros Listrik Magic Com Mode Hangat Seharian atau Setrika 1 Jam #shorts #hematlistrik #tipsrumah.mp4

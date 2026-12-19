@@ -1,0 +1,363 @@
+import * as THREE from 'three';
+import { EXPLAINER_TOKENS } from '../design/tokens';
+
+const INK = EXPLAINER_TOKENS.outline.ink;
+
+const drawRoundedRect = (
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) => {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+};
+
+/** Overhead 3D Combustion X-Ray HUD Plaque. */
+export const createStoveHudTexture = (
+  mode: 'incompleteBurn' | 'cloggedHoles' | 'tempCompare' | 'cleanBlue',
+): THREE.CanvasTexture => {
+  const w = 1024;
+  const h = 410;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  const isBlue = mode === 'cleanBlue';
+  drawRoundedRect(ctx, 14, 14, w - 28, h - 28, 32);
+  ctx.fillStyle = isBlue ? '#0E2D40' : '#26181A';
+  ctx.fill();
+  ctx.strokeStyle = isBlue ? '#4DABF7' : '#FF922B';
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  drawRoundedRect(ctx, 42, 38, w - 84, 72, 20);
+  ctx.fillStyle = isBlue ? '#1C7ED6' : mode === 'tempCompare' ? '#D9480F' : '#E67E22';
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 34px Montserrat, Arial Black, sans-serif';
+
+  const header =
+    mode === 'incompleteBurn'
+      ? 'KIMIA DAPUR  •  API ORANYE'
+      : mode === 'cloggedHoles'
+        ? 'X-RAY LUBANG BURNER KUNINGAN'
+        : mode === 'tempCompare'
+          ? 'PERBANDINGAN SUHU NYALA API'
+          : 'PEMBAKARAN SEMPURNA (API BIRU)';
+  ctx.fillText(header, w / 2, 74);
+
+  if (mode === 'incompleteBurn') {
+    ctx.fillStyle = '#FFA94D';
+    ctx.font = '900 54px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('PEMBAKARAN TAK SEMPURNA', w / 2, 202);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 36px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('KURANG OKSIGEN (O₂) → SISA KARBON', w / 2, 288);
+    ctx.fillStyle = '#FF8787';
+    ctx.font = '800 30px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('Hasilkan Jelaga Hitam & Gas CO!', w / 2, 350);
+  } else if (mode === 'cloggedHoles') {
+    ctx.fillStyle = '#FFE066';
+    ctx.font = '900 58px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('LUBANG BURNER MAMPET!', w / 2, 202);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 36px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('KERAK MINYAK & TUMPAHAN KUAH', w / 2, 288);
+    ctx.fillStyle = '#FFA94D';
+    ctx.font = '800 30px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('Aliran Udara & Gas LPG Terganggu!', w / 2, 350);
+  } else if (mode === 'tempCompare') {
+    ctx.fillStyle = '#FFA94D';
+    ctx.font = '900 52px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('ORANYE ~1000°C  vs  BIRU ~1900°C', w / 2, 202);
+    ctx.fillStyle = '#FFE066';
+    ctx.font = '900 38px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('API ORANYE = MASAK LEBIH LAMA!', w / 2, 290);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 30px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('Gas LPG terbuang percuma & panci gosong!', w / 2, 352);
+  } else {
+    ctx.fillStyle = '#74C0FC';
+    ctx.font = '900 60px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('API BIRU TAJAM (~1900°C)', w / 2, 200);
+    ctx.fillStyle = '#6DF2B8';
+    ctx.font = '900 38px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('BURNER BERSIH + OKSIGEN PAS!', w / 2, 286);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 30px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('Panci tetap kinclong & hemat gas LPG!', w / 2, 350);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+};
+
+/** Label mini gauge suhu nyala api. */
+export const createFlameTempLabelTexture = (isBlue: boolean): THREE.CanvasTexture => {
+  const w = 320;
+  const h = 160;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  drawRoundedRect(ctx, 8, 8, w - 16, h - 16, 18);
+  ctx.fillStyle = '#F8FAFC';
+  ctx.fill();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = INK;
+  ctx.font = '900 32px Montserrat, Arial Black, sans-serif';
+  ctx.fillText(isBlue ? 'API BIRU' : 'API ORANYE', w / 2, 54);
+  ctx.fillStyle = isBlue ? '#1C7ED6' : '#D9480F';
+  ctx.font = '900 40px Montserrat, Arial Black, sans-serif';
+  ctx.fillText(isBlue ? '~1900°C' : '~1000°C', w / 2, 112);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+};
+
+/** Kartu 3D studio perbandingan Act 4 (Api Oranye vs Biru / Sikat Burner & Cek Regulator). */
+export const createStoveCardTexture = (
+  kind: 'badOrange' | 'goodBlue' | 'brushBurner' | 'airAndRegulator',
+): THREE.CanvasTexture => {
+  const w = 520;
+  const h = 640;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  const isBad = kind === 'badOrange';
+  drawRoundedRect(ctx, 14, 14, w - 28, h - 28, 30);
+  ctx.fillStyle = isBad ? '#FFF1EE' : '#EFFDF5';
+  ctx.fill();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  drawRoundedRect(ctx, 36, 36, w - 72, 96, 22);
+  ctx.fillStyle = isBad ? '#D9480F' : '#1C7ED6';
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 35px Montserrat, Arial Black, sans-serif';
+  const badge =
+    kind === 'badOrange'
+      ? '✗ API ORANYE'
+      : kind === 'goodBlue'
+        ? '✓ API BIRU TAJAM'
+        : kind === 'brushBurner'
+          ? '1. SIKAT BURNER'
+          : '2. UDARA & SNI';
+  ctx.fillText(badge, w / 2, 84);
+
+  ctx.save();
+  ctx.translate(w / 2, 286);
+  if (kind === 'badOrange') {
+    ctx.beginPath();
+    ctx.arc(0, 0, 96, 0, Math.PI * 2);
+    ctx.fillStyle = '#FF922B';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 44px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('1000°C', 0, 4);
+  } else if (kind === 'goodBlue') {
+    ctx.beginPath();
+    ctx.arc(0, 0, 96, 0, Math.PI * 2);
+    ctx.fillStyle = '#339AF0';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 44px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('1900°C', 0, 4);
+  } else if (kind === 'brushBurner') {
+    ctx.beginPath();
+    ctx.arc(0, 0, 96, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFE066';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.font = '900 44px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('2 MGG', 0, 4);
+  } else {
+    ctx.beginPath();
+    ctx.arc(0, 0, 96, 0, Math.PI * 2);
+    ctx.fillStyle = '#6CE5B1';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.font = '900 58px Montserrat, Arial Black, sans-serif';
+    ctx.fillText('O₂✓', 0, 4);
+  }
+  ctx.restore();
+
+  ctx.fillStyle = INK;
+  ctx.font = '900 35px Montserrat, Arial Black, sans-serif';
+  if (kind === 'badOrange') {
+    ctx.fillText('BOROS GAS LPG', w / 2, 466);
+    ctx.fillStyle = '#D9480F';
+    ctx.fillText('+ PANCI GOSONG!', w / 2, 532);
+  } else if (kind === 'goodBlue') {
+    ctx.fillText('MATANG LEBIH CEPAT', w / 2, 466);
+    ctx.fillStyle = '#1D8458';
+    ctx.fillText('+ PANCI KINCLONG!', w / 2, 532);
+  } else if (kind === 'brushBurner') {
+    ctx.fillText('RENDAM AIR SABUN', w / 2, 466);
+    ctx.fillStyle = '#1D8458';
+    ctx.fillText('& KERINGKAN TOTAL!', w / 2, 532);
+  } else {
+    ctx.fillText('ATUR TUAS UDARA', w / 2, 466);
+    ctx.fillStyle = '#1D8458';
+    ctx.fillText('& REGULATOR SNI!', w / 2, 532);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+};
+
+/** Papan tulis akhir Episode 11 (TRIK API KOMPOR BIRU & HEMAT GAS + 3 aturan + centang hijau + 10 balon pastel!). */
+export const createWhiteboardStove11Texture = (localFrame: number): THREE.CanvasTexture => {
+  const w = 1024;
+  const h = 768;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#FCFBF6';
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#ECE6D8';
+  ctx.lineWidth = 2;
+  for (let y = 176; y < h - 40; y += 64) {
+    ctx.beginPath();
+    ctx.moveTo(48, y);
+    ctx.lineTo(w - 48, y);
+    ctx.stroke();
+  }
+
+  drawRoundedRect(ctx, 48, 38, w - 96, 108, 26);
+  ctx.fillStyle = '#1C7ED6';
+  ctx.fill();
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 44px Montserrat, Arial Black, sans-serif';
+  ctx.fillText('TRIK API KOMPOR BIRU & HEMAT', w / 2, 92);
+
+  const rules = [
+    { num: '1', title: 'SIKAT BURNER TIAP 2 MINGGU', sub: 'Rendam air sabun hangat bersihkan kerak!', col: '#1C7ED6' },
+    { num: '2', title: 'KERINGKAN TOTAL & ATUR UDARA', sub: 'Pastikan tuas udara kompor pas fokus biru!', col: '#E67E22' },
+    { num: '3', title: 'CEK SEAL & REGULATOR SNI', sub: 'Jaga tekanan gas stabil & dapur berventilasi!', col: '#238F6D' },
+  ];
+
+  rules.forEach((r, idx) => {
+    const ry = 205 + idx * 172;
+    const appear = Math.max(0, Math.min(1, (localFrame - idx * 24) / 14));
+    ctx.save();
+    ctx.globalAlpha = 0.25 + appear * 0.75;
+
+    drawRoundedRect(ctx, 56, ry, 86, 86, 22);
+    ctx.fillStyle = r.col;
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.font = '900 48px Montserrat, Arial Black, sans-serif';
+    ctx.fillText(r.num, 99, ry + 45);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = INK;
+    ctx.font = '900 35px Montserrat, Arial Black, sans-serif';
+    ctx.fillText(r.title, 168, ry + 32);
+    ctx.fillStyle = '#4A5568';
+    ctx.font = '700 28px Montserrat, Arial Black, sans-serif';
+    ctx.fillText(r.sub, 168, ry + 78);
+
+    if (localFrame >= idx * 24 + 14) {
+      ctx.beginPath();
+      ctx.arc(w - 98, ry + 44, 34, 0, Math.PI * 2);
+      ctx.fillStyle = '#27AE60';
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(w - 114, ry + 44);
+      ctx.lineTo(w - 102, ry + 57);
+      ctx.lineTo(w - 82, ry + 31);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  const cols = ['#4DABF7', '#FFE066', '#6CE5B1', '#FFA94D', '#FF85A1'];
+  for (let i = 0; i < 10; i++) {
+    const t = Math.max(0, Math.min(1, (localFrame - 40 - i * 4) / 28));
+    if (t <= 0) continue;
+    const bx = 92 + ((i * 109) % (w - 184));
+    const by = h - 42 - t * (120 + (i % 3) * 45);
+    ctx.save();
+    ctx.globalAlpha = (1 - t * 0.65) * 0.8;
+    ctx.beginPath();
+    ctx.arc(bx, by, 14 + (i % 3) * 6, 0, Math.PI * 2);
+    ctx.fillStyle = cols[i % cols.length];
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+};
